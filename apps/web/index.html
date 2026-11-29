@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Declare support for both light and dark themes before first paint -->
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <title>CUT // GRADE — DaVinci Resolve Video Editor &amp; Colorist</title>
+    <meta
+      name="description"
+      content="Portfolio of a DaVinci Resolve Studio video editor and colorist: commercials, music videos, color grading, narrative shorts, and YouTube films."
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
