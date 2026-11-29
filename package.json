@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Monorepo for a DaVinci Resolve video editor & colorist portfolio",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=@portfolio/web run dev",
+    "build": "npm --workspace=@portfolio/data run build && npm --workspace=@portfolio/web run build",
+    "preview": "npm --workspace=@portfolio/web run preview",
+    "test": "npm --workspace=@portfolio/data run test",
+    "typecheck": "npm --workspace=@portfolio/data run typecheck && npm --workspace=@portfolio/web run typecheck"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
