@@ -8,6 +8,7 @@ import {
   isPlaceholderYouTubeUrl,
   type VideoCategory,
 } from '@portfolio/data';
+import { DynamicVideoSection } from './components/DynamicVideoSection';
 import { InquiryForm } from './components/InquiryForm';
 import { ProjectCard } from './components/ProjectCard';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -56,6 +57,7 @@ export function App() {
 
           <nav className="nav-links" aria-label="Primary">
             <a href="#work">Selected Cuts</a>
+            <a href="#studio-updates">Client Studio</a>
             <a href="#pipeline">Resolve Pipeline</a>
             <ThemeToggle />
             <a href="#contact" className="nav-cta">
@@ -170,6 +172,19 @@ export function App() {
             </div>
           </div>
         </section>
+
+        <DynamicVideoSection
+          onOpenModal={(entry) =>
+            setActiveVideo({
+              id: entry.id,
+              title: entry.heading,
+              youtubeUrl: entry.youtubeUrl,
+              aspectRatio: '16:9',
+              client: entry.category,
+              summary: entry.notes,
+            })
+          }
+        />
 
         <section id="pipeline" className="section workflow-section">
           <div className="container">
