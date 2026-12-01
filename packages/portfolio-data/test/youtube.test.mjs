@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   VIDEO_PROJECTS,
   EDITOR_PROFILE,
+  INITIAL_DYNAMIC_VIDEOS,
   parseYouTubeId,
   isPlaceholderYouTubeUrl,
   getYouTubeEmbedUrl,
@@ -37,5 +38,15 @@ test('all portfolio projects have unique IDs and valid YouTube placeholder or UR
     assert.equal(ids.has(project.id), false, `Duplicate project ID: ${project.id}`);
     ids.add(project.id);
     assert.ok(project.youtubeUrl.startsWith('https://'), `Expected https URL for ${project.id}`);
+  }
+});
+
+test('initial dynamic video entries have headings, features, notes, and https YouTube URLs', () => {
+  assert.ok(INITIAL_DYNAMIC_VIDEOS.length >= 2);
+  for (const entry of INITIAL_DYNAMIC_VIDEOS) {
+    assert.ok(entry.heading.length > 0);
+    assert.ok(Array.isArray(entry.features) && entry.features.length > 0);
+    assert.ok(entry.notes.length > 0);
+    assert.ok(entry.youtubeUrl.startsWith('https://'));
   }
 });

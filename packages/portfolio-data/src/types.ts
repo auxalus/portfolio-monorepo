@@ -68,3 +68,22 @@ export interface WorkflowStage {
   subtitle: string;
   capabilities: string[];
 }
+
+export interface DynamicVideoEntry {
+  /** Unique client-generated ID */
+  id: string;
+  /** Main heading shown in the right-hand info panel */
+  heading: string;
+  /** Optional sub-heading / tagline */
+  subheading: string;
+  /** Category or client label */
+  category: VideoCategory | string;
+  /** YouTube URL or PLACEHOLDER_* string */
+  youtubeUrl: string;
+  /** Key features / highlights (rendered as structured list on the right) */
+  features: string[];
+  /** Client-side editorial or project notes */
+  notes: string;
+  /** ISO timestamp of last client-side update */
+  updatedAt: string;
+}
