@@ -9,6 +9,7 @@ import {
   type VideoCategory,
 } from '@portfolio/data';
 import { DynamicVideoSection } from './components/DynamicVideoSection';
+import { ImageEditingSection } from './components/ImageEditingSection';
 import { InquiryForm } from './components/InquiryForm';
 import { ProjectCard } from './components/ProjectCard';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -57,6 +58,7 @@ export function App() {
 
           <nav className="nav-links" aria-label="Primary">
             <a href="#work">Selected Cuts</a>
+            <a href="#image-editing">Image Editing</a>
             <a href="#studio-updates">Client Studio</a>
             <a href="#pipeline">Resolve Pipeline</a>
             <ThemeToggle />
@@ -172,6 +174,8 @@ export function App() {
             </div>
           </div>
         </section>
+
+        <ImageEditingSection />
 
         <DynamicVideoSection
           onOpenModal={(entry) =>
